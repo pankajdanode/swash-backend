@@ -46,7 +46,7 @@ async function bootstrap() {
   });*/
 
   //await app.listen(process.env.APP_PORT);
-  await app.listen(4001);
+  await app.listen(4001, '0.0.0.0');
   //await app.listen(3001);
   //console.log('Swashinfotech API Server is running on port '+process.env.APP_PORT+': http://localhost:'+process.env.APP_PORT);
 }
