@@ -45,8 +45,9 @@ async function bootstrap() {
     allowedHeaders: 'Content-Type, Authorization', // Ensure headers match your request
   });*/
 
-  await app.listen(process.env.APP_PORT);
+  //await app.listen(process.env.APP_PORT);
+  await app.listen(4001);
   //await app.listen(3001);
-  console.log('Swashinfotech API Server is running on port '+process.env.APP_PORT+': http://localhost:'+process.env.APP_PORT);
+  //console.log('Swashinfotech API Server is running on port '+process.env.APP_PORT+': http://localhost:'+process.env.APP_PORT);
 }
 bootstrap();
