@@ -12,8 +12,9 @@ import { ContactsModule } from './contacts/contacts.module';
   imports: [
     ConfigModule.forRoot({
       isGlobal: true, // Makes ConfigModule global
-      //envFilePath: `.env.${process.env.NODE_ENV || ''}`,
-      envFilePath: `.env${process.env.NODE_ENV ? `.${process.env.NODE_ENV}` : ''}`,
+      //envFilePath: `.env.${process.env.NODE_ENV || 'development'}`,
+      envFilePath: `.env${process.env.NODE_ENV ? `.${process.env.NODE_ENV}` : 'development'}`,
+      //envFilePath: `.env${process.env.NODE_ENV ? `.${process.env.NODE_ENV}` : ''}`,
     }),    
     MongooseModule.forRoot(process.env.MONGO_CONNECTION_URI),
     UserModule,
