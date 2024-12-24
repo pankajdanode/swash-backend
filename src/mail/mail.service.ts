@@ -12,7 +12,7 @@ export class MailService {
   
   async contactToAdminEmail(contact: any) {
     await this.mailerService.sendMail({
-      from: `"Swash Infotech" <this.configService.get('SMTP_EMAIL_FROM')>`,
+      from: this.configService.get('SMTP_COMPANY_NAME')+ '<'+this.configService.get('SMTP_EMAIL_FROM')+'>',
       to: this.configService.get('SMTP_EMAIL_TO_ADMIN'), // recipient's email
       subject: this.configService.get('SMTP_EMAIL_SUBJECT')+' - Contact Details Received',
       template: './contact-admin', // Template file name
@@ -28,7 +28,7 @@ export class MailService {
 
   async contactWelcomeEmail(contact: any) {
     await this.mailerService.sendMail({
-      from: `"Swash Infotech" <this.configService.get('SMTP_EMAIL_FROM')>`,
+      from: this.configService.get('SMTP_COMPANY_NAME')+ '<'+this.configService.get('SMTP_EMAIL_FROM')+'>',
       to: contact.email,
       subject: this.configService.get('SMTP_EMAIL_SUBJECT')+' - Welcome to Our Service!',
       template: './contact-welcome', // Path to the template (without .hbs extension)
@@ -44,7 +44,7 @@ export class MailService {
 
   async sendVerificationEmail(user: any, verificationUrl: string) {
     await this.mailerService.sendMail({
-      from: `"Swash Infotech" <this.configService.get('SMTP_EMAIL_FROM')>`,
+      from: this.configService.get('SMTP_COMPANY_NAME')+ '<'+this.configService.get('SMTP_EMAIL_FROM')+'>',
       to: user.email, // recipient's email
       subject: this.configService.get('SMTP_EMAIL_SUBJECT')+' - Verify Your Email',
       template: './verify-email', // Template file name
